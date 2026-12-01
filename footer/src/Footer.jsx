@@ -51,7 +51,7 @@ function Footer() {
           </div>
           <div className="contact-item">
             <img src="./Location-icon.svg" alt="Address" />
-            <p>Cricket Website, Main Road meerut, Uttar Pradesh, India </p>
+            <p>133,Gandhi Colony Lane No.11, Muzaffarnagar (U.P) 251001 </p>
           </div> 
         </div>
 
