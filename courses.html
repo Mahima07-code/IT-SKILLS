@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Courses Section</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    .main-container {
+      width: 92%;
+      max-width: 1100px;
+      margin: 40px auto;
+      text-align: center;
+    }
+
+    .header-box {
+      margin-bottom: 30px;
+      padding: 0 10px;
+    }
+
+    .header-box h2 {
+      color: #1e293b;
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .header-box p {
+      color: #555555;
+      font-size: 16px;
+    }
+
+    .course-card {
+      display: inline-block;
+      vertical-align: top;
+      width: 100%;
+      max-width: 310px;
+      background-color: #ffffff;
+      border: 1px solid #dddddd;
+      border-radius: 8px;
+      margin: 12px 10px;
+      text-align: left;
+      overflow: hidden;
+    }
+
+    .card-top {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      text-align: center;
+      padding: 35px 0;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .card-content {
+      padding: 18px;
+    }
+
+    .tag {
+      background-color: #e0f2fe;
+      color: #0369a1;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 12px;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    .card-content h3 {
+      margin: 6px 0 10px 0;
+      font-size: 18px;
+      color: #111827;
+    }
+
+    .card-content p {
+      font-size: 14px;
+      color: #4b5563;
+      line-height: 1.5;
+      min-height: 65px;
+    }
+
+    .card-bottom {
+      border-top: 1px solid #eeeeee;
+      padding-top: 12px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: #333333;
+      overflow: hidden;
+    }
+
+    .card-bottom span {
+      display: inline-block;
+      padding-top: 7px;
+    }
+
+    .btn {
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      float: right;
+    }
+
+    .btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    @media (max-width: 480px) {
+      .main-container {
+        width: 95%;
+        margin: 24px auto;
+      }
+
+      .header-box h2 {
+        font-size: 22px;
+      }
+
+      .header-box p {
+        font-size: 14px;
+      }
+
+      .course-card {
+        margin: 10px 0;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="main-container">
+    <div class="header-box">
+      <h2>Explore Our Programs</h2>
+      <p>Industry-aligned Computer Science courses designed to build practical skills.</p>
+    </div>
+
+    <div id="courses-box">
+      <p>Loading courses...</p>
+    </div>
+  </div>
+
+  <script>
+    var csCourses = [
+      {
+        code: "CS-101",
+        category: "Programming",
+        title: "Core Java & OOP Mastery",
+        desc: "Master object-oriented principles, collections, exception handling, and multithreading in Java."
+      },
+      {
+        code: "CS-202",
+        category: "Algorithms",
+        title: "Data Structures & Algorithms",
+        desc: "Solve complex problems using arrays, trees, graphs, dynamic programming, and time-complexity analysis."
+      },
+      {
+        code: "CS-301",
+        category: "Web Development",
+        title: "Full-Stack Web Development",
+        desc: "Build responsive frontends with HTML, CSS, and JavaScript connected to RESTful backend APIs."
+      },
+      {
+        code: "CS-205",
+        category: "Databases",
+        title: "Relational Databases & SQL",
+        desc: "Design normalized schemas, write complex SQL joins, and optimize queries in MySQL and PostgreSQL."
+      },
+      {
+        code: "CS-401",
+        category: "Backend",
+        title: "Spring Boot Microservices",
+        desc: "Develop production-ready REST APIs, authentication layers, and scalable microservices."
+      },
+      {
+        code: "CS-405",
+        category: "Architecture",
+        title: "System Design & LLD",
+        desc: "Learn low-level class modeling, SOLID principles, design patterns, and distributed system basics."
+      }
+    ];
+
+    function loadCourses() {
+      var coursesBox = document.getElementById("courses-box");
+
+      fetch("https://dummyjson.com/products?limit=6")
+        .then(function(response) {
+          return response.json();
+        })
+        .then(function(data) {
+          var allCardsHTML = "";
+
+          for (var i = 0; i < data.products.length; i++) {
+            var rating = data.products[i].rating;
+            var course = csCourses[i];
+            var weeks = 4 + i;
+
+            allCardsHTML +=
+              '<div class="course-card">' +
+                '<div class="card-top">' + course.code + '</div>' +
+                '<div class="card-content">' +
+                  '<div class="tag">' + course.category + '</div>' +
+                  '<h3>' + course.title + '</h3>' +
+                  '<p>' + course.desc + '</p>' +
+                  '<div class="card-bottom">' +
+                    '<span>Duration: ' + weeks + ' Weeks | ★ ' + rating + '</span>' +
+                    '<button class="btn" type="button">View Syllabus</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>';
+          }
+
+          coursesBox.innerHTML = allCardsHTML;
+        })
+        .catch(function() {
+          coursesBox.innerHTML = "<p>Unable to load courses right now.</p>";
+        });
+    }
+
+    loadCourses();
+  </script>
+
+</body>
+</html>
