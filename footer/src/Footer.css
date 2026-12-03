@@ -147,7 +147,6 @@
   align-items: flex-start;
   justify-content: flex-start;
 
-  /* Equal width for all three items */
   flex: 1 1 0;
   min-width: 0;
 
@@ -195,9 +194,16 @@
 
 /* EMAIL COLOR */
 
-.footer-contact .contact-item:first-child p {
-  color: #d6ae52;
+.footer-contact .contact-item:first-child p,
+.footer-contact .contact-item:first-child p a,
+.footer-contact .contact-item:first-child p a:visited {
+  color: #ffffff !important;
   font-weight: 600;
+  text-decoration: none;
+}
+
+.footer-contact .contact-item:first-child p a:hover {
+  color: #ffffff !important;
 }
 
 
@@ -213,12 +219,10 @@
     padding: 25px 8px 20px;
   }
 
-  /* Email and Contact take half width */
   .footer-contact .contact-item {
     flex: 1 1 calc(50% - 20px);
   }
 
-  /* Location takes full row */
   .footer-contact .contact-item:last-child {
     flex: 1 1 100%;
   }
@@ -264,7 +268,6 @@
   .footer-container {
     padding: 35px 12px 25px;
   }
-
 
   /* SOCIAL LINKS */
 
@@ -330,8 +333,6 @@
     padding: 22px 12px 18px;
   }
 
-  /* Each contact item gets its own row */
-
   .footer-contact .contact-item {
     display: flex;
     flex-direction: row;
@@ -346,16 +347,12 @@
     margin: 0;
   }
 
-  /* Icons stay beside text */
-
   .footer-contact .contact-item img {
     width: 20px;
     height: 20px;
     flex-shrink: 0;
     margin-top: 1px;
   }
-
-  /* Text wraps naturally */
 
   .footer-contact .contact-item p {
     flex: 1 1 auto;
@@ -391,7 +388,6 @@
     padding-left: 8px;
     padding-right: 8px;
   }
-
 
   /* SOCIAL LINKS */
 

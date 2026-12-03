@@ -11,25 +11,25 @@ function Footer() {
       <div className="footer-container">
 
         <div className="footer-links">
-            <a href="#">
+            <a href="https://www.linkedin.com/in/anshu-bhatia-52294853"
+              target="_blank"
+              rel="noopener noreferrer">
               <img src="./Linkedin-icon.svg" alt="Linkedin" />
               <p>Linkedin</p>
             </a>
-            <a href="https://www.instagram.com/it_skills_training_institute">
+
+            <a href="https://www.instagram.com/it_skills_training_institute"
+              target="_blank"
+              rel="noopener noreferrer">
               <img src="./Instagram-icon.svg" alt="Instagram" />
               <p>Instagram</p>
             </a>
-            <a href="#">
-              <img src="./Facebook-icon.svg" alt="Facebook" />
-              <p>Facebook</p>
-            </a>
-            <a href="#">
-              <img src="./Google-icon.svg" alt="Google" />
-              <p>Google</p>
-            </a>
-            <a href="#">
-              <img src="./YouTube-icon.svg" alt="YouTube" />
-              <p>YouTube</p>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=IT%20Skills%2C%20Gandhi%20Colony%2C%20Muzaffarnagar%2C%20Uttar%20Pradesh%20251001"
+            target="_blank"
+            rel="noopener noreferrer">
+            <img src="./Google-icon.svg" alt="Map" />
+            <p>Map</p>
             </a>
             
         </div>
@@ -43,11 +43,11 @@ function Footer() {
         <div className="footer-contact">
           <div className="contact-item">
             <img src="./Email-icon.svg" alt="Email" />
-            <p>Emailemail@gmail.com</p>
+            <p><a href="mailto:iactmzn@gmail.com">iactmzn@gmail.com</a></p>
           </div>
           <div className="contact-item">
             <img src="./Contact-icon.svg" alt="Phone" />
-            <p>Contact no.</p>
+            <p>(+91) 9897354197</p>
           </div>
           <div className="contact-item">
             <img src="./Location-icon.svg" alt="Address" />
