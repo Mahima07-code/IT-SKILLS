@@ -1,4 +1,4 @@
-import Footer from "./Footer";
+import Footer from "./component/Footer/Footer";
 
 function App(){
   return(<>
