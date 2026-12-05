@@ -3,7 +3,47 @@ import "./CoursesSection.css";
 
 const csCourses = [
   {
+    code: "IT-101",
+    track: "Basic",
+    category: "Computer Basics",
+    title: "Computer Fundamentals & OS",
+    desc: "Learn computer hardware, Windows/Linux operating systems, file management, and essential troubleshooting.",
+    syllabus: [
+      "Computer Architecture, Hardware & Peripherals",
+      "Windows & Linux File Systems and Settings",
+      "System Utilities, Backups & Basic Troubleshooting",
+      "Cyber Hygiene, Antivirus & Safe Computing",
+    ],
+  },
+  {
+    code: "IT-102",
+    track: "Basic",
+    category: "Office Productivity",
+    title: "MS Office & Digital Workspace",
+    desc: "Master professional documentation, spreadsheet formulas, data charts, and business presentations.",
+    syllabus: [
+      "Document Formatting, Templates & Reports in Word",
+      "Formulas, Functions, Pivot Tables & Charts in Excel",
+      "Slide Design & Business Presentations in PowerPoint",
+      "Cloud Collaboration with Google Workspace & Email",
+    ],
+  },
+  {
+    code: "IT-103",
+    track: "Basic",
+    category: "Digital Literacy",
+    title: "Internet, Networking & Cloud Basics",
+    desc: "Understand how the internet works, local Wi-Fi setup, cloud storage, and everyday online tools.",
+    syllabus: [
+      "How the Web Works: Browsers, DNS & IP Addresses",
+      "Home & Office Wi-Fi Setup and Network Security",
+      "Cloud Storage, File Sharing & Online Forms",
+      "Password Managers, 2FA & Phishing Protection",
+    ],
+  },
+  {
     code: "CS-101",
+    track: "Programming",
     category: "Programming",
     title: "Core Java & OOP Mastery",
     desc: "Master object-oriented principles, collections, exception handling, and multithreading in Java.",
@@ -16,6 +56,7 @@ const csCourses = [
   },
   {
     code: "CS-202",
+    track: "Programming",
     category: "Algorithms",
     title: "Data Structures & Algorithms",
     desc: "Solve complex problems using arrays, trees, graphs, dynamic programming, and time-complexity analysis.",
@@ -28,6 +69,7 @@ const csCourses = [
   },
   {
     code: "CS-301",
+    track: "Programming",
     category: "Web Development",
     title: "Full-Stack Web Development",
     desc: "Build responsive frontends with HTML, CSS, and JavaScript connected to RESTful backend APIs.",
@@ -38,48 +80,21 @@ const csCourses = [
       "Connecting Frontend Apps to REST APIs",
     ],
   },
-  {
-    code: "CS-205",
-    category: "Databases",
-    title: "Relational Databases & SQL",
-    desc: "Design normalized schemas, write complex SQL joins, and optimize queries in MySQL and PostgreSQL.",
-    syllabus: [
-      "ER Modeling, Primary/Foreign Keys & Normalization",
-      "DDL & DML Queries, Constraints & Transactions",
-      "Inner/Outer Joins, Subqueries & Aggregations",
-      "Indexing & Query Performance Tuning",
-    ],
-  },
-  {
-    code: "CS-401",
-    category: "Backend",
-    title: "Spring Boot Microservices",
-    desc: "Develop production-ready REST APIs, authentication layers, and scalable microservices.",
-    syllabus: [
-      "Spring Core, Dependency Injection & Spring Boot Setup",
-      "Building RESTful Controllers & Request Validation",
-      "Spring Data JPA & Cloud Database Integration",
-      "JWT Authentication & Microservice Communication",
-    ],
-  },
-  {
-    code: "CS-405",
-    category: "Architecture",
-    title: "System Design & LLD",
-    desc: "Learn low-level class modeling, SOLID principles, design patterns, and distributed system basics.",
-    syllabus: [
-      "SOLID Principles & Clean Code Architecture",
-      "Creational, Structural & Behavioral Design Patterns",
-      "Database Schema & API Contract Design",
-      "Caching, Load Balancing & Scalability Basics",
-    ],
-  },
+];
+
+const filterOptions = [
+  { label: "All Courses", value: "All" },
+  { label: "Basic Courses", value: "Basic" },
+  { label: "Programming Courses", value: "Programming" },
 ];
 
 function CourseCard({ course, onSelect }) {
   return (
     <div className="course-card">
-      <div className="card-top">{course.code}</div>
+      <div className="card-top">
+        <span className="track-pill">{course.track}</span>
+        <span>{course.code}</span>
+      </div>
       <div className="card-content">
         <span className="tag">{course.category}</span>
         <h3>{course.title}</h3>
@@ -102,6 +117,14 @@ function CourseCard({ course, onSelect }) {
 }
 
 function SyllabusModal({ course, onClose }) {
+  useEffect(() => {
+    if (!course) return;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [course]);
+
   if (!course) return null;
 
   return (
@@ -110,7 +133,7 @@ function SyllabusModal({ course, onClose }) {
         <div className="modal-header">
           <div>
             <span className="tag">
-              {course.code} • {course.category}
+              {course.track} • {course.code} • {course.category}
             </span>
             <h3>{course.title}</h3>
           </div>
@@ -153,6 +176,7 @@ export default function CoursesSection() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [selectedCourse, setSelectedCourse] = useState(null);
+  const [activeFilter, setActiveFilter] = useState("All");
 
   useEffect(() => {
     fetch("https://dummyjson.com/products?limit=6")
@@ -172,14 +196,34 @@ export default function CoursesSection() {
       });
   }, []);
 
+  const filteredCourses =
+    activeFilter === "All"
+      ? courses
+      : courses.filter((course) => course.track === activeFilter);
+
   return (
     <section className="main-container">
       <div className="header-box">
         <h2>Explore Our Programs</h2>
         <p>
-          Industry-aligned Computer Science courses designed to build practical
-          skills.
+          Industry-aligned Basic IT and Programming courses designed to build
+          practical skills.
         </p>
+
+        <div className="filter-bar" role="group" aria-label="Filter courses">
+          {filterOptions.map((option) => (
+            <button
+              key={option.value}
+              type="button"
+              className={`filter-btn ${
+                activeFilter === option.value ? "active" : ""
+              }`}
+              onClick={() => setActiveFilter(option.value)}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {loading && <p className="status-msg">Loading courses...</p>}
@@ -187,7 +231,7 @@ export default function CoursesSection() {
 
       {!loading && !error && (
         <div className="courses-grid">
-          {courses.map((course) => (
+          {filteredCourses.map((course) => (
             <CourseCard
               key={course.code}
               course={course}
