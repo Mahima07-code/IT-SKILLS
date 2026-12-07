@@ -1,0 +1,256 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f4f4;
+}
+
+/* Main Container */
+
+.login-container {
+  display: flex;
+  width: 85%;
+  max-width: 1200px;
+  min-height: 580px;
+  margin: 50px auto;
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+}
+
+/* Left Section */
+
+.login-left {
+  width: 50%;
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px;
+}
+
+.login-form {
+  width: 100%;
+  max-width: 380px;
+}
+
+.login-form h1 {
+  font-size: 30px;
+  color: #171717;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 35px;
+}
+
+/* Form Elements */
+
+.login-form form > label {
+  display: block;
+  font-size: 13px;
+  color: #333;
+  margin-bottom: 9px;
+}
+
+.login-form input[type="email"],
+.login-form input[type="password"] {
+  width: 100%;
+  height: 45px;
+  padding: 12px;
+  border: 1px solid #d9dce0;
+  border-radius: 5px;
+  background: #f5f6f7;
+  outline: none;
+  margin-bottom: 25px;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.login-form input:focus {
+  border-color: #df7900;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(223, 121, 0, 0.1);
+}
+
+/* Remember and Forgot Password */
+
+.login-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  font-size: 12px;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #555;
+}
+
+.login-options a,
+.signup-text a {
+  color: #c98221;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.login-options a:hover,
+.signup-text a:hover {
+  text-decoration: underline;
+}
+
+/* Login Button */
+
+.login-btn {
+  width: 100%;
+  height: 48px;
+  border: none;
+  border-radius: 5px;
+  background: #df7900;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+  background: #c76b00;
+  transform: translateY(-2px);
+}
+
+/* Sign Up */
+
+.signup-text {
+  text-align: center;
+  margin-top: 28px;
+  font-size: 13px;
+  color: #777;
+}
+
+/* Right Section */
+
+.login-right {
+  width: 50%;
+  background: #df7900;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  color: white;
+  text-align: center;
+}
+
+/* Decorative Background */
+
+.login-right::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: rgba(255, 255, 255, 0.035);
+  border-radius: 50%;
+  top: 30%;
+  left: 25%;
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 1;
+}
+
+.welcome-content h2 {
+  font-size: 30px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.welcome-content h1 {
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.welcome-content p {
+  font-size: 15px;
+  color: #ffe0b5;
+}
+
+/* User Icon */
+
+.user-icon {
+  margin: 45px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  opacity: 0.45;
+}
+
+.user-head {
+  width: 65px;
+  height: 65px;
+  border: 7px solid #ffcb78;
+  border-radius: 50%;
+}
+
+.user-body {
+  width: 105px;
+  height: 75px;
+  border: 7px solid #ffcb78;
+  border-radius: 55px 55px 0 0;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+  .login-container {
+    width: 92%;
+    flex-direction: column;
+    margin: 25px auto;
+  }
+
+  .login-left,
+  .login-right {
+    width: 100%;
+  }
+
+  .login-left {
+    padding: 45px 25px;
+  }
+
+  .login-right {
+    min-height: 300px;
+    padding: 35px 15px;
+  }
+
+  .welcome-content h2 {
+    font-size: 23px;
+  }
+
+  .welcome-content h1 {
+    font-size: 35px;
+  }
+}
+
+@media (max-width: 400px) {
+  .login-options {
+    font-size: 11px;
+  }
+
+  .login-form h1 {
+    font-size: 25px;
+  }
+}
