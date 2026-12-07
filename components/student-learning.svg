@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 760" fill="none">
+  <defs>
+    <radialGradient id="glowTop" cx="50%" cy="32%" r="55%">
+      <stop offset="0%" stop-color="#c7f36b" stop-opacity="0.22" />
+      <stop offset="65%" stop-color="#4e6238" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#1d2419" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="deskGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#303b29" />
+      <stop offset="100%" stop-color="#1d2419" />
+    </linearGradient>
+    <linearGradient id="bookLime" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c7f36b" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#8ab941" stop-opacity="0.85" />
+    </linearGradient>
+    <linearGradient id="pageGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7f7f0" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#d7dfd0" stop-opacity="0.85" />
+    </linearGradient>
+  </defs>
+
+  <!-- Ambient radial glow -->
+  <circle cx="340" cy="255" r="250" fill="url(#glowTop)" />
+
+  <!-- Subtle architectural study grid & learning arcs -->
+  <g opacity="0.16" stroke="#e4eed4" stroke-width="1.2">
+    <circle cx="380" cy="230" r="148" stroke-dasharray="5 7" />
+    <circle cx="380" cy="230" r="208" />
+    <path d="M90 540 C 180 420, 440 410, 560 520" />
+  </g>
+
+  <!-- Floating Graduation Cap (top right academic motif) -->
+  <g transform="translate(415 110) rotate(-8)">
+    <polygon points="82,12 162,42 82,72 2,42" fill="#32402a" stroke="#c7f36b" stroke-width="2" />
+    <path d="M38 56 V84 C38 96, 126 96, 126 84 V56" fill="#273221" stroke="#c7f36b" stroke-width="1.8" />
+    <path d="M148 47 V86" stroke="#c7f36b" stroke-width="2.2" stroke-linecap="round" />
+    <circle cx="148" cy="90" r="4.5" fill="#c7f36b" />
+  </g>
+
+  <!-- Abstract geometric knowledge cards -->
+  <g transform="translate(88 158)" opacity="0.55">
+    <rect x="0" y="0" width="96" height="62" rx="12" fill="#2b3624" stroke="#536846" stroke-width="1.4" />
+    <line x1="16" y1="22" x2="62" y2="22" stroke="#c7f36b" stroke-width="3" stroke-linecap="round" />
+    <line x1="16" y1="36" x2="76" y2="36" stroke="#b9c7ab" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+    <line x1="16" y1="47" x2="48" y2="47" stroke="#b9c7ab" stroke-width="2" stroke-linecap="round" opacity="0.5" />
+  </g>
+
+  <!-- Study Desk Surface -->
+  <path d="M58 560 Q320 538 582 560 L582 620 L58 620 Z" fill="url(#deskGrad)" opacity="0.72" />
+  <line x1="72" y1="556" x2="568" y2="556" stroke="#627852" stroke-width="1.5" opacity="0.45" />
+
+  <!-- Stack of Books on Left -->
+  <g transform="translate(96 476)">
+    <rect x="0" y="48" width="122" height="24" rx="5" fill="#313e29" stroke="#637953" stroke-width="1.4" />
+    <rect x="10" y="53" width="84" height="14" rx="2" fill="#e8eedf" opacity="0.22" />
+    <rect x="8" y="24" width="110" height="23" rx="5" fill="#3b4b32" stroke="#c7f36b" stroke-width="1.4" stroke-opacity="0.65" />
+    <rect x="18" y="29" width="76" height="13" rx="2" fill="#f1f5ea" opacity="0.25" />
+    <rect x="16" y="0" width="96" height="23" rx="5" fill="url(#bookLime)" />
+    <line x1="28" y1="11.5" x2="88" y2="11.5" stroke="#1f2819" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+  </g>
+
+  <!-- Stylized Student Studying at Desk -->
+  <g transform="translate(245 316)">
+    <!-- Soft halo behind student -->
+    <circle cx="95" cy="105" r="96" fill="#2c3825" opacity="0.55" />
+    <!-- Shoulders / Sweater -->
+    <path d="M22 212 C28 156, 60 132, 96 132 C132 132, 166 156, 174 212 Z" fill="#394930" stroke="#718b60" stroke-width="1.5" />
+    <!-- Neck -->
+    <rect x="83" y="106" width="26" height="32" rx="12" fill="#d9b498" />
+    <!-- Head -->
+    <circle cx="96" cy="80" r="35" fill="#e3bfa4" />
+    <!-- Hair -->
+    <path d="M60 77 C60 46, 84 36, 104 38 C126 40, 134 58, 131 76 C122 61, 108 55, 86 59 C72 62, 65 68, 60 77 Z" fill="#1e241b" />
+    <!-- Glasses (subtle academic detail) -->
+    <g stroke="#242b20" stroke-width="2" fill="none" opacity="0.85">
+      <circle cx="83" cy="83" r="8.5" />
+      <circle cx="107" cy="83" r="8.5" />
+      <line x1="91.5" y1="83" x2="98.5" y2="83" />
+    </g>
+    <!-- Open Notebook & Study Book in front -->
+    <g transform="translate(8 192)">
+      <path d="M12 18 L86 6 L86 48 L12 58 Z" fill="url(#pageGrad)" stroke="#536647" stroke-width="1.4" />
+      <path d="M164 18 L90 6 L90 48 L164 58 Z" fill="url(#pageGrad)" stroke="#536647" stroke-width="1.4" />
+      <line x1="26" y1="24" x2="72" y2="17" stroke="#6c7d5e" stroke-width="2" stroke-linecap="round" />
+      <line x1="26" y1="35" x2="66" y2="29" stroke="#6c7d5e" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+      <line x1="104" y1="17" x2="148" y2="24" stroke="#6c7d5e" stroke-width="2" stroke-linecap="round" />
+      <line x1="104" y1="29" x2="142" y2="35" stroke="#6c7d5e" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+    </g>
+  </g>
+
+  <!-- Spiral Notebook & Pen on Right -->
+  <g transform="translate(462 480) rotate(7)">
+    <rect x="0" y="0" width="76" height="82" rx="8" fill="#2a3524" stroke="#6d865c" stroke-width="1.5" />
+    <rect x="10" y="10" width="56" height="62" rx="4" fill="#eef3e6" opacity="0.14" />
+    <line x1="18" y1="26" x2="54" y2="26" stroke="#c7f36b" stroke-width="2.2" stroke-linecap="round" />
+    <line x1="18" y1="39" x2="58" y2="39" stroke="#dbe5cc" stroke-width="1.8" stroke-linecap="round" opacity="0.6" />
+    <line x1="18" y1="51" x2="46" y2="51" stroke="#dbe5cc" stroke-width="1.8" stroke-linecap="round" opacity="0.45" />
+  </g>
+</svg>
