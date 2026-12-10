@@ -1,6 +1,6 @@
 import CoursesSection from "./component/Courses/CoursesSection";
 import Footer from "./component/Footer/Footer";
-import homepage from "./component/home/home";
+import homepage from "./component/homepage/home";
 
 function App() {
   return (
